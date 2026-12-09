@@ -93,7 +93,12 @@ async def open_ad_for_edit(web:WebScrapingMixin, *, root_url:str, ad_id:int | No
 
 
 async def check_publishing_result(web:WebScrapingMixin) -> bool:
-    """Check for publishing success messages (checking-done or not-completed)."""
+    """Check for publishing success (confirmation page URL or legacy #checking-done / #not-completed)."""
+    # Check the URL first: web_check retries missing elements with backoff, and the Astro redesign
+    # no longer renders #checking-done / #not-completed, which made every update wait for minutes.
+    current_url = await web.web_execute("window.location.href")
+    if isinstance(current_url, str) and "p-anzeige-aufgeben-bestaetigung.html?adId=" in current_url:
+        return True
     return await web.web_check(By.ID, "checking-done", Is.DISPLAYED) or await web.web_check(By.ID, "not-completed", Is.DISPLAYED)
 
 
