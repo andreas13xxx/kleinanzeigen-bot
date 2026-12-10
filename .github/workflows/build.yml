@@ -77,12 +77,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-        - os: macos-15-intel  # X86
-          PYTHON_VERSION: "3.12"
-          PUBLISH_RELEASE: true
-        - os: macos-latest  # ARM
-          PYTHON_VERSION: "3.12"
-          PUBLISH_RELEASE: true
         - os: ubuntu-24.04  # Keep the bundled CPython compatible with CPUs without AVX.
           PYTHON_VERSION: "3.12"
           PUBLISH_RELEASE: true
@@ -564,8 +558,6 @@ jobs:
 
     - name: Rename build artifacts
       run: |
-        mv artifacts-macos-15-intel/kleinanzeigen-bot kleinanzeigen-bot-darwin-amd64
-        mv artifacts-macos-latest/kleinanzeigen-bot kleinanzeigen-bot-darwin-arm64
         mv artifacts-ubuntu-24.04/kleinanzeigen-bot kleinanzeigen-bot-linux-amd64
         mv artifacts-ubuntu-24.04-arm/kleinanzeigen-bot kleinanzeigen-bot-linux-arm64
         mv artifacts-windows-latest/kleinanzeigen-bot-uncompressed.exe kleinanzeigen-bot-windows-amd64-uncompressed.exe
@@ -690,8 +682,6 @@ jobs:
           ${{ steps.release.outputs.name == 'preview' && '--prerelease' || '' }} \
           --notes-file release-notes.md \
           --target "${{ github.sha }}" \
-          kleinanzeigen-bot-darwin-amd64 \
-          kleinanzeigen-bot-darwin-arm64 \
           kleinanzeigen-bot-linux-amd64 \
           kleinanzeigen-bot-linux-arm64 \
           kleinanzeigen-bot-windows-amd64.exe \

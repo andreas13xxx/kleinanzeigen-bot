@@ -57,8 +57,6 @@ def test_release_artifact_collection_matches_the_publishing_matrix(tmp_path:Path
     assert bash is not None
     subprocess.run([bash, "-e", "-c", rename], cwd = tmp_path, check = True)  # noqa: S603
     assert {path.name: path.read_text(encoding = "utf-8") for path in tmp_path.iterdir() if path.is_file()} == {
-        "kleinanzeigen-bot-darwin-amd64": "macos-15-intel",
-        "kleinanzeigen-bot-darwin-arm64": "macos-latest",
         "kleinanzeigen-bot-linux-amd64": "ubuntu-24.04",
         "kleinanzeigen-bot-linux-arm64": "ubuntu-24.04-arm",
         "kleinanzeigen-bot-windows-amd64.exe": "windows-latest",
